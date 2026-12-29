@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Symlink every skill in ./skills into the global Claude Code and Cursor skill folders.
+# Symlink every skill in ./skills into the global Claude Code, Cursor, and Codex (~/.agents) skill folders.
 # Existing non-symlink copies are moved to ~/.agent-skills-backup/<timestamp>/ first.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-TARGETS=("$HOME/.claude/skills" "$HOME/.cursor/skills")
+TARGETS=("$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.agents/skills")
 BACKUP="$HOME/.agent-skills-backup/$(date +%Y%m%d-%H%M%S)"
 
 for target in "${TARGETS[@]}"; do
